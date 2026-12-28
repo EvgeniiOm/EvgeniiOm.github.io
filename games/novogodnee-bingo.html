@@ -73,10 +73,10 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 </section>
 <div class="actions"><button type="button" class="action" id="reset">Сбросить отметки</button><button type="button" class="action" id="shuffle">Новая карточка</button></div>
 <details class="rules"><summary>Правила игры</summary><ul>
-<li>4 клетки в ряд, столбец или по диагонали — бинго!</li>
-<li>8 клеток — праздник удался.</li>
-<li>12 клеток — хозяин пересматривает круг общения.</li>
-<li>16 клеток — в следующем году празднуете у себя.</li>
+<li>4 клетки в ряд, столбец или по диагонали — бинго!</li>
+<li>2 линии — праздник удался.</li>
+<li>3 линии — хозяин пересматривает круг общения.</li>
+<li>16 из 16! Поздравляем — в следующем году принимать гостей вам.</li>
 </ul>Кнопка «Новая карточка» перемешивает клетки. Повторное нажатие на клетку снимает отметку.</details>
 </main>
 <div class="confetti" id="confetti" aria-hidden="true"></div>
@@ -139,14 +139,15 @@ function update(){
  el("score").textContent=count+" из 16";el("lines").textContent="Бинго: "+lines.length;
  el("bar").style.width=(count/16*100)+"%";el("progress").setAttribute("aria-valuenow",count);
  let title,desc;
- if(count===16){title="Полное бинго!";desc="В следующем году празднуете у себя.";}
- else if(count>=12){title="Хозяин пересматривает круг общения";desc="Отмечено "+count+" из 16 ситуаций.";}
- else if(count>=8){title="Праздник удался!";desc="Половина карточки позади.";}
+let title,desc;
+ if(count===16){title="16 из 16!";desc="Поздравляем — в следующем году принимать гостей вам.";}
+ else if(lines.length>=3){title="Хозяин пересматривает круг общения";desc="Три линии бинго! Отмечено "+count+" из 16.";}
+ else if(lines.length>=2){title="Праздник удался!";desc="Две линии бинго — вечер удался!";}
  else if(lines.length){title="Бинго!";desc="Четыре клетки в одной линии. Продолжай игру!";}
  else if(count){title="Вечер набирает обороты";desc="До бинго нужна полная линия из четырех клеток.";}
  else{title="Игра началась!";desc="Собери четыре клетки по горизонтали, вертикали или диагонали.";}
- if(lines.length>0&&count>=8&&count<16)title="Бинго! "+title;
  if(count>=4&&!lines.length)desc+=" Пока нет полной линии.";
+ el("headline").textContent=title;el("description").textContent=desc;
  el("headline").textContent=title;el("description").textContent=desc;
 }
 function celebrate(){
