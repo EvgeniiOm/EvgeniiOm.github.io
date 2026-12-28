@@ -39,14 +39,14 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 .score span{font-size:13px;color:#e1d7bc}
 .progress{height:6px;border-radius:10px;background:#ffffff20;overflow:hidden}
 .progress>div{height:100%;width:0;background:var(--gold);border-radius:10px;transition:width .25s}
-.result{margin:14px 0 0;padding:16px;border:1px solid #c9ab6466;border-radius:14px;background:#ffffff0b}
-.result h2{margin:0 0 5px;font-size:20px;line-height:1.25;color:#ffe0a2}
+.result{margin:14px 0 0;padding:20px;border:1px solid #e4b85e88;border-radius:14px;background:#e4b85e12;box-shadow:0 0 25px #e4b85e22}
+.result h2{margin:0 0 5px;font-size:clamp(22px,6vw,28px);line-height:1.25;color:#ffe0a2}
 .result p{margin:0;font-size:14px;color:#e4e9dc;line-height:1.45}
 .actions{display:flex;gap:8px;margin:12px 0 20px}
 .action{flex:1;min-height:44px;background:transparent;color:var(--light);border:1px solid #ffffff44;border-radius:10px;font-weight:600;font-size:14px;padding:8px}
 .action:hover{background:#ffffff13}
-.rules{font-size:13px;line-height:1.5;color:#d4dfd0;padding:0 5px}
-.rules summary{cursor:pointer;color:#f0d496;font-weight:650}
+.rules{font-size:13px;line-height:1.5;color:#d4dfd0;padding:0 5px;margin:0 0 18px}
+.rules summary{cursor:pointer;color:#f0d496;font-weight:650;font-size:15px}
 .rules ul{padding-left:20px;margin:10px 0}
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
 .piece{position:absolute;top:-15px;width:7px;height:13px;border-radius:2px;animation:fall 1.8s ease-in forwards}
@@ -61,49 +61,49 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 <header>
 <div class="ornament" aria-hidden="true">✦ ✧ ✦</div>
 <h1>Новогоднее<br>бинго</h1>
-<p class="subtitle">Канал <a href="https://max.ru/channel_prohodnaya" target="_blank" rel="noopener">«Проходная комната»</a></p>
+<p class="subtitle">Канал <a href="https://max.ru/channel_prohodnaya" target="_blank" rel="noopener">«Проходная комната»</a></p>
 <p class="instructions">Отмечай ситуации, которые случились за вечер.</p>
 </header>
-<section class="panel" aria-label="Игровая карточка"><div class="board" id="board"></div></section>
-<div class="score"><b id="score">0 из 16</b><span id="lines">Бинго: 0</span></div>
-<div class="progress" role="progressbar" aria-label="Отмеченные клетки" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" id="progress"><div id="bar"></div></div>
-<section class="result" aria-live="polite" aria-atomic="true">
-<h2 id="headline">Игра началась!</h2>
-<p id="description">Собери четыре клетки по горизонтали, вертикали или диагонали.</p>
-</section>
-<div class="actions"><button type="button" class="action" id="reset">Сбросить отметки</button><button type="button" class="action" id="shuffle">Новая карточка</button></div>
 <details class="rules"><summary>Правила игры</summary><ul>
 <li>4 клетки в ряд, столбец или по диагонали — бинго!</li>
 <li>2 линии — праздник удался.</li>
 <li>3 линии — хозяин пересматривает круг общения.</li>
-<li>16 из 16! Поздравляем — в следующем году принимать гостей вам.</li>
-</ul>Кнопка «Новая карточка» перемешивает клетки. Повторное нажатие на клетку снимает отметку.</details>
+<li>Все 16 клеток — в следующем году принимать гостей вам.</li>
+</ul>Кнопка «Перемешать клетки» меняет порядок карточек, сами события те же. Повторное нажатие на клетку снимает отметку.</details>
+<section class="panel" aria-label="Игровая карточка"><div class="board" id="board"></div></section>
+<div class="score"><b id="score">0 из 16</b><span id="lines">Линий: 0</span></div>
+<div class="progress" role="progressbar" aria-label="Отмеченные клетки" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" id="progress"><div id="bar"></div></div>
+<section class="result" aria-live="polite" aria-atomic="true">
+<h2 id="headline">Игра началась!</h2>
+<p id="description">Собери четыре клетки по горизонтали, вертикали или диагонали.</p>
+</section>
+<div class="actions"><button type="button" class="action" id="reset">Сбросить отметки</button><button type="button" class="action" id="shuffle">Перемешать клетки</button></div>
 </main>
 <div class="confetti" id="confetti" aria-hidden="true"></div>
 <script>
 "use strict";
 const items=[
-"Позвонил хозяину уже по дороге",
-"Предложил помощь, когда все было готово",
-"Пришел с одной бутылкой вина",
+"Позвонил хозяину уже по дороге",
+"Предложил помощь, когда все было готово",
+"Пришел с одной бутылкой вина",
 "Вспомнил чей‑то пьяный конфуз",
-"Критикует украшения и елку",
+"Критикует украшения и елку",
 "Начал считать, сколько всего блюд",
-"Придрался к рецепту оливье",
-"Залип в телефоне",
+"Придрался к рецепту оливье",
+"Залип в телефоне",
 "Начал обсуждать политику",
 "Начал обсуждать религию",
 "Предложил общее фото, когда все пьяные",
 "Осудил покупное блюдо",
-"Предложил помыть посуду и исчез",
-"Закрылся в ванной надолго",
-"Не заметил, что хозяин уже хочет спать",
+"Предложил помыть посуду и исчез",
+"Закрылся в ванной надолго",
+"Не заметил, что хозяин уже хочет спать",
 "Запел, когда все собрались домой"
 ];
 const patterns=[[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],[0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15],[0,5,10,15],[3,6,9,12]];
 const key="novogodnee-bingo-2026-v1";
 const el=id=>document.getElementById(id);
-let order=items.map((_,i)=>i), selected=new Set();
+let order=items.map((_,i)=>i), selected=new Set(), lastTitle="";
 try{
  const saved=JSON.parse(localStorage.getItem(key));
  if(saved && Array.isArray(saved.order) && saved.order.length===16 && new Set(saved.order).size===16 && saved.order.every(n=>Number.isInteger(n)&&n>=0&&n<16) && Array.isArray(saved.selected)){
@@ -136,11 +136,10 @@ function update(){
   button.classList.toggle("selected",selected.has(i));button.classList.toggle("winning",winners.has(i));
   button.setAttribute("aria-pressed",String(selected.has(i)));
  });
- el("score").textContent=count+" из 16";el("lines").textContent="Бинго: "+lines.length;
+ el("score").textContent=count+" из 16";el("lines").textContent="Линий: "+lines.length;
  el("bar").style.width=(count/16*100)+"%";el("progress").setAttribute("aria-valuenow",count);
  let title,desc;
-let title,desc;
- if(count===16){title="16 из 16!";desc="Поздравляем — в следующем году принимать гостей вам.";}
+ if(count===16){title="Полное бинго!";desc="16 из 16! Поздравляем — в следующем году принимать гостей вам.";}
  else if(lines.length>=3){title="Хозяин пересматривает круг общения";desc="Три линии бинго! Отмечено "+count+" из 16.";}
  else if(lines.length>=2){title="Праздник удался!";desc="Две линии бинго — вечер удался!";}
  else if(lines.length){title="Бинго!";desc="Четыре клетки в одной линии. Продолжай игру!";}
@@ -148,7 +147,7 @@ let title,desc;
  else{title="Игра началась!";desc="Собери четыре клетки по горизонтали, вертикали или диагонали.";}
  if(count>=4&&!lines.length)desc+=" Пока нет полной линии.";
  el("headline").textContent=title;el("description").textContent=desc;
- el("headline").textContent=title;el("description").textContent=desc;
+ if(title!==lastTitle){el("headline").animate([{transform:"scale(.85)",opacity:.3},{transform:"scale(1.08)",opacity:1},{transform:"scale(1)"}],{duration:450,easing:"ease-out"});lastTitle=title;}
 }
 function celebrate(){
  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -160,7 +159,7 @@ function celebrate(){
  setTimeout(()=>container.replaceChildren(),2400);
 }
 el("reset").addEventListener("click",()=>{if(selected.size&&!confirm("Сбросить все отметки?"))return;selected.clear();update();save();});
-el("shuffle").addEventListener("click",()=>{if(selected.size&&!confirm("Создать новую карточку? Текущие отметки будут сброшены."))return;for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}selected.clear();draw();save();});
+el("shuffle").addEventListener("click",()=>{if(selected.size&&!confirm("Перемешать клетки? Текущие отметки будут сброшены."))return;for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}selected.clear();draw();save();});
 draw();
 </script>
 </body>
