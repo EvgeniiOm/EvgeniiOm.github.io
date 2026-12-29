@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#183c34">
 <title>Новогоднее бинго</title>
-<meta name="description" content="Отмечай ситуации, которые случились в новогодний вечер. Игра канала «Проходная комната».">
+<meta name="description" content="Отмечай ситуации, которые случились в новогодний вечер. Игра канала «Проходная комната».">
 <meta property="og:title" content="Новогоднее бинго">
-<meta property="og:description" content="Отмечай ситуации, которые случились в новогодний вечер. Игра канала «Проходная комната».">
+<meta property="og:description" content="Отмечай ситуации, которые случились в новогодний вечер. Игра канала «Проходная комната».">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://evgeniiom.github.io/games/novogodnee-bingo.html">
 <meta property="og:image" content="https://evgeniiom.github.io/games/bingo-preview.png">
@@ -34,6 +34,7 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 .cell.selected{background:#386b4d;color:#fff9e9;border-color:#264c39;box-shadow:inset 0 0 0 1px #ffffff25}
 .cell.selected .mark{opacity:1}
 .cell.winning{background:#a53332;color:#fff7e2;border-color:#f1c362;box-shadow:inset 0 0 0 2px #e4b85e}
+.hint{margin:0 0 10px;padding:0 5px;font-size:13px;line-height:1.35;color:#f0d496;text-align:center;font-weight:650}
 .score{margin:19px 1px 5px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .score b{font-size:24px;font-variant-numeric:tabular-nums}
 .score span{font-size:13px;color:#e1d7bc}
@@ -61,21 +62,22 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 <header>
 <div class="ornament" aria-hidden="true">✦ ✧ ✦</div>
 <h1>Новогоднее<br>бинго</h1>
-<p class="subtitle">Канал <a href="https://max.ru/channel_prohodnaya" target="_blank" rel="noopener">«Проходная комната»</a></p>
-<p class="instructions">Отмечай ситуации, которые случились за вечер.</p>
+<p class="subtitle">Канал <a href="https://max.ru/channel_prohodnaya" target="_blank" rel="noopener">«Проходная комната»</a></p>
+<p class="instructions">Отмечай ситуации, которые случились за вечер.</p>
 </header>
 <details class="rules"><summary>Правила игры</summary><ul>
-<li>4 клетки в ряд, столбец или по диагонали — бинго!</li>
+<li>4 клетки в ряд, столбец или по диагонали — бинго!</li>
 <li>2 линии — праздник удался.</li>
 <li>3 линии — хозяин пересматривает круг общения.</li>
-<li>Все 16 клеток — в следующем году принимать гостей вам.</li>
-</ul>Кнопка «Перемешать клетки» меняет порядок карточек, сами события те же. Повторное нажатие на клетку снимает отметку.</details>
+<li>Все 16 клеток — в следующем году принимать гостей вам.</li>
+</ul>Кнопка «Перемешать клетки» меняет порядок карточек, сами события те же. Повторное нажатие на клетку снимает отметку.</details>
+<p class="hint">Наблюдай за гостями. Совпало с описанием? Отмечай клетку!</p>
 <section class="panel" aria-label="Игровая карточка"><div class="board" id="board"></div></section>
 <div class="score"><b id="score">0 из 16</b><span id="lines">Линий: 0</span></div>
 <div class="progress" role="progressbar" aria-label="Отмеченные клетки" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" id="progress"><div id="bar"></div></div>
 <section class="result" aria-live="polite" aria-atomic="true">
 <h2 id="headline">Игра началась!</h2>
-<p id="description">Собери четыре клетки по горизонтали, вертикали или диагонали.</p>
+<p id="description">Собери четыре клетки по горизонтали, вертикали или диагонали.</p>
 </section>
 <div class="actions"><button type="button" class="action" id="reset">Сбросить отметки</button><button type="button" class="action" id="shuffle">Перемешать клетки</button></div>
 </main>
@@ -83,20 +85,20 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 <script>
 "use strict";
 const items=[
-"Позвонил хозяину уже по дороге",
+"Позвонил хозяину уже по дороге",
 "Предложил помощь, когда все было готово",
-"Пришел с одной бутылкой вина",
+"Пришел с одной бутылкой вина",
 "Вспомнил чей‑то пьяный конфуз",
-"Критикует украшения и елку",
+"Критикует украшения и елку",
 "Начал считать, сколько всего блюд",
-"Придрался к рецепту оливье",
-"Залип в телефоне",
+"Придрался к рецепту оливье",
+"Залип в телефоне",
 "Начал обсуждать политику",
 "Начал обсуждать религию",
 "Предложил общее фото, когда все пьяные",
 "Осудил покупное блюдо",
-"Предложил помыть посуду и исчез",
-"Закрылся в ванной надолго",
+"Предложил помыть посуду и исчез",
+"Закрылся в ванной надолго",
 "Не заметил, что хозяин уже хочет спать",
 "Запел, когда все собрались домой"
 ];
@@ -139,12 +141,12 @@ function update(){
  el("score").textContent=count+" из 16";el("lines").textContent="Линий: "+lines.length;
  el("bar").style.width=(count/16*100)+"%";el("progress").setAttribute("aria-valuenow",count);
  let title,desc;
- if(count===16){title="Полное бинго!";desc="16 из 16! Поздравляем — в следующем году принимать гостей вам.";}
+ if(count===16){title="Полное бинго!";desc="16 из 16! Поздравляем — в следующем году принимать гостей вам.";}
  else if(lines.length>=3){title="Хозяин пересматривает круг общения";desc="Три линии бинго! Отмечено "+count+" из 16.";}
  else if(lines.length>=2){title="Праздник удался!";desc="Две линии бинго — вечер удался!";}
- else if(lines.length){title="Бинго!";desc="Четыре клетки в одной линии. Продолжай игру!";}
+ else if(lines.length){title="Бинго!";desc="Четыре клетки в одной линии. Продолжай игру!";}
  else if(count){title="Вечер набирает обороты";desc="До бинго нужна полная линия из четырех клеток.";}
- else{title="Игра началась!";desc="Собери четыре клетки по горизонтали, вертикали или диагонали.";}
+ else{title="Игра началась!";desc="Собери четыре клетки по горизонтали, вертикали или диагонали.";}
  if(count>=4&&!lines.length)desc+=" Пока нет полной линии.";
  el("headline").textContent=title;el("description").textContent=desc;
  if(title!==lastTitle){el("headline").animate([{transform:"scale(.85)",opacity:.3},{transform:"scale(1.08)",opacity:1},{transform:"scale(1)"}],{duration:450,easing:"ease-out"});lastTitle=title;}
