@@ -15,6 +15,7 @@
 <style>
 :root{color-scheme:light;--green:#183c34;--light:#f8f2e5;--red:#a53332;--gold:#e4b85e;--ink:#24362e}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 50% 0%,#315749 0%,#183c34 45%,#102c28 100%);color:var(--light);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
 main{width:min(100%,630px);margin:auto;padding:24px 12px max(24px,env(safe-area-inset-bottom))}
 header{text-align:center;padding:15px 0 24px}
@@ -24,6 +25,15 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,8vw,54px);li
 .subtitle a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
 .subtitle a:hover{color:#ffe0a2}
 .instructions{font-size:13px;color:#c5d5c9;margin:6px 0 0}
+.divider{display:flex;align-items:center;gap:12px;margin:4px 5px 12px;color:var(--gold);font-size:15px;line-height:1;white-space:nowrap}
+.divider::before,.divider::after{content:"";flex:1;height:1px;min-width:20px}
+.divider::before{background:linear-gradient(90deg,transparent,#e4b85e99)}
+.divider::after{background:linear-gradient(90deg,#e4b85e99,transparent)}
+.divider .orn{letter-spacing:8px}
+.hint{margin:0 0 8px;padding:0 5px;font-size:clamp(16px,4.6vw,20px);line-height:1.35;color:#ffe0a2;text-align:center;font-weight:700;text-shadow:0 1px 8px #e4b85e33}
+.hint-link{margin:0 0 14px;font-size:14px;text-align:center}
+.hint-link a{color:var(--gold);text-decoration:underline;text-underline-offset:4px;font-weight:650}
+.hint-link a:hover{color:#ffe0a2}
 .panel{padding:9px;background:#d7be87;border-radius:20px;box-shadow:0 12px 35px #061c1a55}
 .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
 button{font:inherit;cursor:pointer;touch-action:manipulation}
@@ -34,7 +44,6 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 .cell.selected{background:#386b4d;color:#fff9e9;border-color:#264c39;box-shadow:inset 0 0 0 1px #ffffff25}
 .cell.selected .mark{opacity:1}
 .cell.winning{background:#a53332;color:#fff7e2;border-color:#f1c362;box-shadow:inset 0 0 0 2px #e4b85e}
-.hint{margin:0 0 10px;padding:0 5px;font-size:13px;line-height:1.35;color:#f0d496;text-align:center;font-weight:650}
 .score{margin:19px 1px 5px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .score b{font-size:24px;font-variant-numeric:tabular-nums}
 .score span{font-size:13px;color:#e1d7bc}
@@ -46,14 +55,15 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 .actions{display:flex;gap:8px;margin:12px 0 20px}
 .action{flex:1;min-height:44px;background:transparent;color:var(--light);border:1px solid #ffffff44;border-radius:10px;font-weight:600;font-size:14px;padding:8px}
 .action:hover{background:#ffffff13}
-.rules{font-size:13px;line-height:1.5;color:#d4dfd0;padding:0 5px;margin:0 0 18px}
-.rules summary{cursor:pointer;color:#f0d496;font-weight:650;font-size:15px}
+.rules{font-size:13px;line-height:1.5;color:#d4dfd0;padding:0 5px;margin:6px 0 0}
+.rules h2{margin:0 0 8px;color:#f0d496;font-weight:700;font-size:18px;line-height:1.3}
 .rules ul{padding-left:20px;margin:10px 0}
+.rules p{margin:8px 0 0}
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
 .piece{position:absolute;top:-15px;width:7px;height:13px;border-radius:2px;animation:fall 1.8s ease-in forwards}
 @keyframes fall{to{transform:translate(var(--drift),105vh) rotate(650deg);opacity:0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(max-width:359px){main{padding-left:7px;padding-right:7px}.panel{padding:5px}.board{gap:3px}.cell{font-size:10.5px;padding-left:3px;padding-right:3px;min-height:112px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:359px){main{padding-left:7px;padding-right:7px}.panel{padding:5px}.board{gap:3px}.cell{font-size:10.5px;padding-left:3px;padding-right:3px;min-height:112px}.divider .orn{letter-spacing:4px}}
 </style>
 <base target="_blank">
 </head>
@@ -65,13 +75,9 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 <p class="subtitle">Канал <a href="https://max.ru/channel_prohodnaya" target="_blank" rel="noopener">«Проходная комната»</a></p>
 <p class="instructions">Отмечай ситуации, которые случились за вечер.</p>
 </header>
-<details class="rules"><summary>Правила игры</summary><ul>
-<li>4 клетки в ряд, столбец или по диагонали — бинго!</li>
-<li>2 линии — праздник удался.</li>
-<li>3 линии — хозяин пересматривает круг общения.</li>
-<li>Все 16 клеток — в следующем году принимать гостей вам.</li>
-</ul>Кнопка «Перемешать клетки» меняет порядок карточек, сами события те же. Повторное нажатие на клетку снимает отметку.</details>
+<div class="divider" aria-hidden="true"><span class="orn">✦ ❄ ✦</span></div>
 <p class="hint">Наблюдай за гостями. Совпало с описанием? Отмечай клетку!</p>
+<p class="hint-link"><a href="#rules">Посмотреть правила</a></p>
 <section class="panel" aria-label="Игровая карточка"><div class="board" id="board"></div></section>
 <div class="score"><b id="score">0 из 16</b><span id="lines">Линий: 0</span></div>
 <div class="progress" role="progressbar" aria-label="Отмеченные клетки" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" id="progress"><div id="bar"></div></div>
@@ -80,6 +86,16 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 <p id="description">Собери четыре клетки по горизонтали, вертикали или диагонали.</p>
 </section>
 <div class="actions"><button type="button" class="action" id="reset">Сбросить отметки</button><button type="button" class="action" id="shuffle">Перемешать клетки</button></div>
+<section class="rules" id="rules">
+<h2>Правила игры</h2>
+<ul>
+<li>4 клетки в ряд, столбец или по диагонали — бинго!</li>
+<li>2 линии — праздник удался.</li>
+<li>3 линии — хозяин пересматривает круг общения.</li>
+<li>Все 16 клеток — в следующем году принимать гостей вам.</li>
+</ul>
+<p>Кнопка «Перемешать клетки» меняет порядок карточек, сами события те же. Повторное нажатие на клетку снимает отметку.</p>
+</section>
 </main>
 <div class="confetti" id="confetti" aria-hidden="true"></div>
 <script>
