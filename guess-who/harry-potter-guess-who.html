@@ -39,7 +39,7 @@ button:disabled{opacity:.42;cursor:not-allowed}
 .shell{max-width:760px;margin:auto;padding:12px 12px max(35px,env(safe-area-inset-bottom))}
 .header {
   position:relative;isolation:isolate;overflow:hidden;text-align:center;
-  min-height:270px;padding:31px 13px 15px;margin-bottom:10px;
+  min-height:235px;padding:27px 13px 13px;margin-bottom:10px;
   border:1px solid #b89a6091;border-radius:4px 4px 17px 17px;
   box-shadow:inset 0 0 0 4px #071110a8,inset 0 0 0 5px #ad916053,0 16px 36px #0007;
   background:
@@ -58,9 +58,6 @@ h1{font:700 clamp(43px,10.5vw,71px)/1.04 Georgia,"Times New Roman",serif;letter-
   color:#e7d3a6;text-shadow:0 1px 0 #fff2cc,0 2px 0 #8e6e44,0 3px 1px #20150e,0 7px 17px #000}
 h1 .rune{color:#eed9a3;font-size:inherit;vertical-align:baseline}
 .header p{color:#f3e2be;max-width:420px;margin:0 auto;font-size:12px;font-weight:500;line-height:1.55;letter-spacing:.4px}
-.hero-ornament{display:flex;align-items:center;justify-content:center;gap:9px;margin:14px auto 0;color:#eecf8c;font:16px Georgia,serif}
-.hero-ornament:before,.hero-ornament:after{content:"";width:51px;height:1px;background:linear-gradient(90deg,transparent,#f3d9a1)}
-.hero-ornament:after{transform:rotate(180deg)}
 .panel{
   position:relative;padding:17px;margin-bottom:14px;border:1px solid #866e49;
   border-radius:12px;background:linear-gradient(144deg,#2c3126 0%,#192523 46%,#101b1b 100%);
@@ -145,6 +142,8 @@ h1 .rune{color:#eed9a3;font-size:inherit;vertical-align:baseline}
 
 
 
+.hero-ornament{display:flex;justify-content:center;margin:12px auto 2px}
+.hero-ornament svg{display:block;width:210px;max-width:62vw;height:auto;overflow:visible}
 .hint{text-align:center;font-size:12px;color:#c3b293;padding:9px 5px 1px;line-height:1.55}
 .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 10px}
 .controls button{font-size:13px;padding:11px}
@@ -196,7 +195,8 @@ body{color:var(--cream);background:
 body:before{background:repeating-linear-gradient(0deg,#00000000 0 3px,#cdd5de06 4px 5px)}
 .header{border-color:#8d9496;background:
   radial-gradient(circle at 75% 15%,#f1e8cd3f 0 1%,transparent 14%),
-  radial-gradient(ellipse at 45% 88%,#50606b45 0%,#28333d 42%,#0e1721 100%);
+  radial-gradient(ellipse at 50% 100%,#3b48576e 0%,transparent 55%),
+  linear-gradient(180deg,#1b2530 0%,#131c26 52%,#0a1219 100%);
   box-shadow:inset 0 0 0 4px #0e151deb,inset 0 0 0 5px #8693974d,0 16px 36px #0009}
 .header:before{border-color:#a9b5b95e}
 .header:after{background:linear-gradient(90deg,transparent,#a4a7a5,transparent)}
@@ -403,7 +403,16 @@ summary{color:#d7d6cf}.details-content{color:#bbc3c6}.foot{color:#8999a2}
 .game-settings{margin:12px 0 0;border:1px solid rgba(214,178,94,.25);border-radius:12px}
 .game-settings summary{cursor:pointer;padding:12px 14px;font-weight:600}
 .settings-content{display:flex;flex-direction:column;gap:8px;padding:0 14px 14px}
-.settings-content .ghost{width:100%;padding:13px;font-size:15px}
+.settings-content .ghost{
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  width:100%;min-height:46px;padding:10px 12px;border:1px solid #82939b;border-radius:9px;
+  color:#e8e5dc;font-size:14px;font-weight:700;line-height:1.25;text-decoration:none;
+  background:linear-gradient(180deg,#344450,#202c39);
+  box-shadow:inset 0 1px #f4f4e223,0 4px 10px #0008;
+  transition:filter .15s,transform .15s;
+}
+.settings-content .ghost:hover{filter:brightness(1.13)}
+.settings-content .ghost:active{transform:translateY(1px)}
 /* Модальное окно догадки */
 .guess-confirm{text-align:center}
 .guess-confirm img{width:140px;height:auto;max-height:180px;border-radius:12px;border:2px solid rgba(214,178,94,.5)}
@@ -441,7 +450,34 @@ summary{color:#d7d6cf}.details-content{color:#bbc3c6}.foot{color:#8999a2}
     <div class="franchise">ГАРРИ ПОТТЕР</div>
     <h1>Угадай <span class="rune">кто?</span></h1>
     <p>Тайна Хогвартса · 37 персонажей · 2–16 игроков</p>
-    <div class="hero-ornament" aria-hidden="true">✦</div>
+    <div class="hero-ornament" aria-hidden="true">
+      <svg viewBox="0 0 220 64" focusable="false">
+        <!-- левая палочка: светлое дерево с надсечками -->
+        <polygon points="14.9,56.8 100.2,28.3 99.8,27.7 13.1,51.2" fill="#8a5f36"/>
+        <polygon points="14.75,56.47 100.14,28.48 100.05,28.74 15.2,55.2" fill="#a97e4f" opacity=".85"/>
+        <circle cx="13.6" cy="54" r="2.8" fill="#5b3d24"/>
+        <circle cx="35.5" cy="47.5" r="2.3" fill="#5b3d24"/>
+        <circle cx="52.7" cy="42.3" r="1.9" fill="#5b3d24"/>
+        <circle cx="69.9" cy="37.1" r="1.5" fill="#5b3d24"/>
+        <!-- правая палочка: тёмная, гладкая, с серебряным ободком -->
+        <polygon points="206.9,56.8 120.2,28.3 119.8,27.7 205.1,51.2" fill="#4a3b2c"/>
+        <polygon points="206.9,56.8 120.2,28.3 120.08,28.6 205.9,55.9" fill="#8a7257" opacity=".9"/>
+        <polygon points="200.4,50.4 204.6,51.7 204.3,52.6 200.1,51.3" fill="#c9c2b4" opacity=".9"/>
+        <!-- искры между наконечниками -->
+        <g stroke-linecap="round">
+          <path d="M110 30 L110 13 M110 30 L96 21 M110 30 L124 21 M110 30 L100 41 M110 30 L120 41" stroke="#f6d69a" stroke-width="1.1" opacity=".55"/>
+          <path d="M110 24 L111.6 22.4 L117 24 L111.6 25.6 Z" fill="#fce0a6"/>
+          <path d="M110 17 L111.7 22.3 L117 24 L111.7 25.7 L110 31 L108.3 25.7 L103 24 L108.3 22.3 Z" fill="#fce0a6"/>
+          <path d="M99 16 L100 19 L103 20 L100 21 L99 24 L98 21 L95 20 L98 19 Z" fill="#c2e2ff"/>
+          <path d="M121 15 L122 18 L125 19 L122 20 L121 23 L120 20 L117 19 L120 18 Z" fill="#c2e2ff"/>
+          <circle cx="104" cy="31" r="1.4" fill="#fce0a6"/>
+          <circle cx="116" cy="32" r="1.2" fill="#c2e2ff"/>
+          <circle cx="110" cy="36" r="1.5" fill="#fce0a6"/>
+          <circle cx="94" cy="27" r="1" fill="#c2e2ff"/>
+          <circle cx="126" cy="26" r="1" fill="#fce0a6"/>
+        </g>
+      </svg>
+    </div>
   </div>
 </header>
 <section id="start" class="panel">
@@ -643,7 +679,7 @@ function restore(){
     enterGame(false);
   }catch(e){}
 }
-function showScreen(id){document.querySelectorAll('main > section').forEach(s=>s.classList.add('hidden'));const el=$(id);if(el)el.classList.remove('hidden');window.scrollTo(0,0);}
+function showScreen(id){document.querySelectorAll('main > section').forEach(s=>s.classList.add('hidden'));document.querySelectorAll('details[open]').forEach(d=>{d.open=false});const el=$(id);if(el)el.classList.remove('hidden');window.scrollTo(0,0);}
 function enterLobby(){showScreen('lobby');renderInvites();}
 function startGame(room,role){
   state={room,role,board:{out:[],questions:0},activeTarget:defaultTarget(role,roomCount(room))};
