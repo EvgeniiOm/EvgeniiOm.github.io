@@ -500,8 +500,8 @@ summary{color:#d7d6cf}.details-content{color:#bbc3c6}.foot{color:#8999a2}
 <p>6. Когда определитесь с ответом, нажмите «Проверить догадку» и назовите персонажа сопернику.</p>
 <p>7. Побеждает первый игрок, правильно угадавший персонажа. Остальные могут продолжить игру.</p>
 </div></details>
-<details class="media-sources"><summary>Информация</summary><div class="details-content">Игра работает без сервера и регистрации; после загрузки интернет не требуется. Все 37 портретов встроены в файл. Изображения персонажей взяты из восьми оригинальных фильмов (2001–2011): 24 кадра из исходного видео и 13 — из открытых источников. Ссылки: <a href="https://es.harrypotter.wikia.com/wiki/Sirius_Black" target="_blank" rel="noopener noreferrer">Сириус Блэк</a>, <a href="https://eiga.com/news/20251126/23/" target="_blank" rel="noopener noreferrer">Плакса Миртл</a>, <a href="https://harrypotter.fandom.com/wiki/Peter_Pettigrew" target="_blank" rel="noopener noreferrer">Питер Петтигрю</a>, <a href="https://harrypotter.fandom.com/wiki/Horace_Slughorn" target="_blank" rel="noopener noreferrer">Гораций Слизнорт</a>, <a href="https://www.harrypotter.com/features/unsung-heroes-filius-flitwick" target="_blank" rel="noopener noreferrer">Филиус Флитвик</a>, <a href="https://www.warnerbros.co.jp/harrypotter/character/argus-filch/" target="_blank" rel="noopener noreferrer">Аргус Филч</a>, <a href="https://www.harrypotter.com/fact-file/characters-and-pets/molly-weasley" target="_blank" rel="noopener noreferrer">Молли Уизли</a>, <a href="https://harrypotterdiagon.blogspot.com/2018/02/arthur-weasley.html" target="_blank" rel="noopener noreferrer">Артур Уизли</a>, <a href="https://www.pinterest.com/pin/487092515948866768/" target="_blank" rel="noopener noreferrer">Сивилла Трелони</a>, <a href="https://wallpapercat.com/nymphadora-tonks-wallpapers" target="_blank" rel="noopener noreferrer">Нимфадора Тонкс</a>, <a href="https://www.imdb.com/title/tt0330373/characters/nm0993242/" target="_blank" rel="noopener noreferrer">Флер Делакур</a>, <a href="https://www.imdb.com/title/tt0241527/characters/nm0000457/" target="_blank" rel="noopener noreferrer">Гаррик Олливандер</a>, <a href="https://startefacts.com/news/harry-potter-finale-almost-had-a-dudley-redemption-arc-that-would-melt-your-heart_a134" target="_blank" rel="noopener noreferrer">Дадли Дурсль</a>.</div></details>
-<div class="foot">По мотивам механики «Угадай кто?». Версия <span id="appVersion">3.0</span>.</div>
+
+
 </main>
 <div class="modal-backdrop hidden" id="modalWrap" role="presentation"><section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalHeading"><h2 id="modalHeading">Назвать персонажа</h2><p class="helper" id="modalInfo">Выбери персонажа, которого хочешь назвать сопернику.</p><div id="modalBody"></div><div class="modal-actions" id="modalActions"></div></section></div>
 <script src="characters.js"></script>
@@ -885,7 +885,15 @@ const cinemaPhotoURLs={};
   const verEl=document.getElementById('appVersion');if(verEl)verEl.textContent=VERSION;
   const sndBtn=document.getElementById('soundToggle');
   if(sndBtn){sndBtn.textContent='Звук: '+(Sound.on?'вкл':'выкл');sndBtn.addEventListener('click',()=>{sndBtn.textContent='Звук: '+(Sound.toggle()?'вкл':'выкл')})}
-  if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+  if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
+  const hadController=!!navigator.serviceWorker.controller;
+  let swRefreshing=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(swRefreshing||!hadController)return;
+    swRefreshing=true;location.reload();
+  });
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+}
     observer.observe(document.body,{subtree:true,childList:true});
     preloadImages();
   };
