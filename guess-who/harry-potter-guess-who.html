@@ -470,9 +470,13 @@ summary{color:#d7d6cf}.details-content{color:#bbc3c6}.foot{color:#8999a2}
 'use strict';
 const VERSION='2.9';
 const Sound={on:(()=>{try{return localStorage.getItem('hp-sound')!=='0'}catch(e){return true}})(),ctx:null,
-  play(){if(!this.on)return;try{this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();const c=this.ctx,t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(620,t);o.frequency.exponentialRampToValueAtTime(1240,t+0.18);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.12,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+0.35);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+0.4)}catch(e){}},
-  playWin(){if(!this.on)return;[523,659,784].forEach((f,i)=>{try{const c=this.ctx,t=c.currentTime+i*0.12,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.1,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.5);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+0.55)}catch(e){}})},
-  toggle(){this.on=!this.on;try{localStorage.setItem('hp-sound',this.on?'1':'0')}catch(e){}return this.on}};
+  ensure(){if(!this.ctx){try{this.ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(this.ctx.state==='suspended'){this.ctx.resume().catch(()=>{})}return this.ctx},
+  tone(freq,delay,dur,vol){const c=this.ensure();if(!c)return;try{const t=c.currentTime+(delay||0),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+0.05)}catch(e){}},
+  play(){if(!this.on)return;const c=this.ensure();if(!c)return;try{const t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(620,t);o.frequency.exponentialRampToValueAtTime(1240,t+0.18);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.18,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+0.35);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+0.4)}catch(e){}},
+  playWin(){if(!this.on)return;this.tone(523,0,0.5,0.15);this.tone(659,0.12,0.5,0.15);this.tone(784,0.24,0.6,0.15)},
+  toggle(){this.on=!this.on;try{localStorage.setItem('hp-sound',this.on?'1':'0')}catch(e){}if(this.on)this.tone(880,0,0.25,0.15);return this.on}};
+window.addEventListener('pointerdown',()=>Sound.ensure(),{once:true});
+window.addEventListener('keydown',()=>Sound.ensure(),{once:true});
 
 
 // Six-character invitations: A00000 to Z99999 (one Latin letter, five digits).
