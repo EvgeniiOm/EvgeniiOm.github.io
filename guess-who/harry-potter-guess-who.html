@@ -171,7 +171,7 @@ summary{cursor:pointer;font:700 16px Georgia,serif;color:#eed5a3}
 .choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0}
 .choice{border:1px solid #997a4d;color:var(--cream);background:#203a2e;padding:6px 4px;border-radius:7px;display:flex;flex-direction:column;gap:5px;align-items:center;min-height:102px}
 .choice img{width:100%;max-width:76px;aspect-ratio:1;object-fit:cover;border-radius:32% 32% 3px 3px / 15% 15% 3px 3px;border:1px solid #a7905b}
-.choice span{font-size:11px;line-height:1.17;text-align:center;overflow-wrap:normal;hyphens:manual}
+.choice span{font-size:11px;line-height:1.17;text-align:center;overflow-wrap:break-word;hyphens:manual}
 .choice.selected{border:2px solid #eccb87;background:#65452c}
 .modal-actions{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}.modal-actions>*{flex:1}
 .guess-name{font:700 25px Georgia,serif;color:var(--gold-bright);margin:15px 0}.win{color:var(--green)}
@@ -298,9 +298,9 @@ summary{color:#d7d6cf}.details-content{color:#bbc3c6}.foot{color:#8999a2}
 .char-img{display:block;width:100%;aspect-ratio:1/1;min-height:0;object-fit:cover;flex-shrink:0;border:1px solid #bb9959;border-radius:41% 41% 2px 2px / 17% 17% 2px 2px;background:#132622;transition:filter .25s}
 /* Табличка растет по содержимому: ни эллипсиса, ни фиксированной высоты. */
 .char-front .char-name{
-  display:flex;align-items:center;justify-content:center;min-height:39px;hyphens:manual;overflow-wrap:normal;
+  display:flex;align-items:center;justify-content:center;min-height:39px;hyphens:manual;overflow-wrap:break-word;
   flex:1 0 auto;align-self:stretch;margin:6px 0 0;padding:5px 3px 4px;
-  font:700 clamp(11px,2.2vw,13px)/1.19 Georgia,"Times New Roman",serif;
+  font:700 clamp(10px,2.1vw,13px)/1.19 Georgia,"Times New Roman",serif;
   text-align:center;color:#f2eee5;letter-spacing:0;
   overflow:visible;overflow-wrap:normal;word-break:normal;hyphens:manual;
   text-shadow:0 1px 3px #000d;text-decoration:none;
