@@ -150,7 +150,18 @@ h1 .rune{color:#eed9a3;font-size:inherit;vertical-align:baseline}
 .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 10px}
 .controls button{font-size:13px;padding:11px}
 .full{grid-column:1/-1}
-.toolbar{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:15px 0 22px}.toolbar .ghost{font-size:12px}
+.toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:17px 0 22px}
+.toolbar .ghost{
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  min-height:54px;padding:10px 8px;border:1px solid #82939b;border-radius:9px;
+  color:#e8e5dc;background:linear-gradient(180deg,#344450,#202c39);
+  font-size:13px;font-weight:700;line-height:1.25;text-decoration:none;
+  box-shadow:inset 0 1px #f4f4e223,0 4px 10px #0008;
+  transition:filter .15s,transform .15s;
+}
+.toolbar .ghost:hover{filter:brightness(1.13)}
+.toolbar .ghost:active{transform:translateY(1px)}
+@media (max-width:400px){.toolbar{grid-template-columns:1fr;gap:8px}.toolbar .ghost{min-height:50px}}
 .action-status{text-align:center;margin:-9px 0 19px;color:#c6d6c9;font-size:12px;line-height:1.55}
 details{margin-top:17px;background:linear-gradient(130deg,#283329,#151f1c);border:1px solid #816d4b;border-radius:9px;padding:14px 16px;box-shadow:inset 0 0 0 3px #1a251e}
 summary{cursor:pointer;font:700 16px Georgia,serif;color:#eed5a3}
@@ -452,7 +463,7 @@ summary{color:#d7d6cf}.details-content{color:#bbc3c6}.foot{color:#8999a2}
     <button class="secondary" id="question">+ Вопрос (<span id="questionCount">0</span>)</button>
     <button class="primary full" id="guess">Назвать персонажа</button>
   </div>
-  <div class="toolbar"><button class="ghost" type="button" id="resetBoard">Очистить это поле</button><button class="ghost" type="button" id="newGame">Новая партия</button><button class="ghost" type="button" id="soundToggle">Звук: вкл</button></div><p class="action-status hidden" id="actionStatus" role="status" aria-live="polite"></p>
+  <div class="toolbar"><button class="ghost" type="button" id="resetBoard">Очистить поле</button><button class="ghost" type="button" id="newGame">Новая партия</button><button class="ghost" type="button" id="soundToggle">Звук: вкл</button></div><p class="action-status hidden" id="actionStatus" role="status" aria-live="polite"></p>
 </section>
 <details><summary>Как играть и что спрашивать?</summary><div class="details-content">
 <p>1. Организатор выбирает <strong>2–16 игроков</strong> и создаёт партию. Он раздаёт уникальные приглашения по кругу: игроку № 2 — сидящему рядом в выбранном направлении, игроку № 3 — следующему и так далее. Сам организатор — игрок № 1. Номера должны следовать по порядку вокруг стола.</p>
