@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Угадай персонажа из мира Гарри Поттера. Игра на 2–16 игроков и 37 персонажей из фильмов. Работает без сервера.">
-<title>Угадай кто? — Гарри Поттер · Фильмы · 37 персонажей</title>
+<title>Угадай кто? — Гарри Поттер · Фильмы · 37 персонажей</title>
 <style>
 
 :root {
@@ -394,6 +394,21 @@ summary{color:#d7d6cf}.details-content{color:#bbc3c6}.foot{color:#8999a2}
    по лицу и плечам: не обрезать их дополнительно при изменении ширины. */
 .char-front .char-img,.char-img,.choice img,.secret-portrait img,
 .hp-flip-scene .char-img { object-fit:cover; object-position:50% 50%; }
+/* Экраны лобби и входа */
+#lobby .helper,#join .helper{margin:8px 0 12px}
+#lobby #inviteList{margin-bottom:4px}
+#lobby .full{margin-top:12px}
+#join .code-input{margin:6px 0 8px}
+/* Меню настроек */
+.game-settings{margin:12px 0 0;border:1px solid rgba(214,178,94,.25);border-radius:12px}
+.game-settings summary{cursor:pointer;padding:12px 14px;font-weight:600}
+.settings-content{display:flex;flex-direction:column;gap:8px;padding:0 14px 14px}
+.settings-content .ghost{width:100%;padding:13px;font-size:15px}
+/* Модальное окно догадки */
+.guess-confirm{text-align:center}
+.guess-confirm img{width:140px;height:auto;max-height:180px;border-radius:12px;border:2px solid rgba(214,178,94,.5)}
+.guess-name{font-size:20px;font-weight:700;margin:10px 0 14px}
+.guess-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 </style>
 <base target="_blank">
 </head>
@@ -430,55 +445,69 @@ summary{color:#d7d6cf}.details-content{color:#bbc3c6}.foot{color:#8999a2}
 </header>
 <section id="start" class="panel">
   <div class="mini">Игровое поле Хогвартса · Киносага 2001–2011</div>
-  <h2 class="panel-title">Найди тайного персонажа другого игрока</h2>
-  <p class="helper">Играйте вдвоем или компанией до 16 человек. У каждого игрока один соперник: игрок № 1 угадывает № 2, № 2 — № 3, а последний — № 1. Раздайте персональные коды по кругу в выбранном направлении. Если рассадка отличается, соперника можно изменить перед началом угадывания. На поле 36 карточек — твой собственный тайный персонаж скрыт.</p>
-  <div class="create-setup"><label class="mini" for="playerCount">Количество игроков</label><select class="game-select" id="playerCount" aria-label="Количество игроков"></select></div>
+  <h2 class="panel-title">Гарри Поттер. Угадай кто?</h2>
+  <p class="helper">Играйте по кругу. Каждый угадывает персонажа следующего игрока, задавая вопросы с ответами «да» или «нет».</p>
+  <div class="create-setup"><label class="mini" for="playerCount">Сколько вас играет?</label><select class="game-select" id="playerCount" aria-label="Сколько вас играет?"></select></div>
   <div class="start-actions">
-    <button class="primary" id="create"><span class="action-title">Создать партию</span><span class="action-note">Выбрать число участников и получить коды для всех</span></button>
-    <button class="secondary" id="showJoin"><span class="action-title">Присоединиться</span><span class="action-note">Ввести личный код от организатора</span></button>
+    <button class="primary" id="create"><span class="action-title">Создать игру</span></button>
+    <button class="secondary" id="showJoin"><span class="action-title">Войти по коду</span></button>
   </div>
-  <div class="join-box" id="joinBox"><label class="mini" for="joinCode">Твой личный код (буква и 5 цифр)</label><input id="joinCode" class="code-input" type="text" inputmode="text" pattern="[A-Za-z][0-9]{5}" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="A01369" aria-describedby="joinError"><div class="error" id="joinError" role="alert"></div><p class="helper" style="margin:0 0 12px">Организатор раздает <strong>разные коды</strong> каждому игроку. Не используйте чужой код.</p><div class="join-actions"><button class="secondary" id="cancelJoin">Отмена</button><button class="primary" id="join">Начать игру</button></div></div>
-  <p class="start-tip"><strong>Без сервера и регистрации.</strong> Организатор раздаёт коды игрокам № 2, № 3 и далее по кругу — по часовой стрелке или против, как вы договорились. Каждый угадывает следующего, последний — первого. Коды состоят из латинской буквы и пяти цифр; тайные персонажи не повторяются при уникальных кодах. Вопросы и ответы передаются вслух. Все 37 резервных портретов встроены в HTML. Фотографии встроены непосредственно в HTML, интернет не требуется.</p>
+  <p class="start-tip">Без регистрации. Интернет не требуется после загрузки игры. Вопросы задавайте вслух.</p>
+</section>
+<section id="lobby" class="panel hidden">
+  <div class="mini">Игра создана</div>
+  <h2 class="panel-title">Ты — игрок № 1</h2>
+  <p class="helper">Раздай коды участникам по порядку рассадки — по часовой стрелке или против. Каждый угадывает следующего игрока по кругу.</p>
+  <div id="inviteList"></div>
+  <button class="secondary full" id="copyAllInvites" style="width:100%;margin-top:4px">Скопировать все коды</button>
+  <button class="primary full" id="toGame">Перейти к игре</button>
+</section>
+<section id="join" class="panel hidden">
+  <div class="mini">Гарри Поттер. Угадай кто?</div>
+  <h2 class="panel-title">Войти в игру</h2>
+  <label class="mini" for="joinCode">Код приглашения</label>
+  <input id="joinCode" class="code-input" type="text" inputmode="text" pattern="[A-Za-z][0-9]{5}" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="A01369" aria-describedby="joinError">
+  <div class="error" id="joinError" role="alert"></div>
+  <p class="helper" style="margin:0 0 12px">Введи шестисимвольный код, который дал организатор.</p>
+  <div class="join-actions"><button class="secondary" id="cancelJoin">Назад</button><button class="primary" id="join">Начать игру</button></div>
 </section>
 <section id="game" class="hidden" aria-label="Игровое поле">
   <div class="panel" style="padding:13px 14px">
     <div class="session" style="justify-content:flex-end"><div class="role" id="roleLabel"></div></div>
-    <div class="helper" id="shareHint"></div>
-    <button class="secondary invite-toggle hidden" id="toggleInvites" aria-expanded="false">Коды приглашений для других игроков</button>
-    <div class="invite-panel hidden" id="invitePanel">
-      <p class="helper" style="margin:10px 0">Раздай <strong>разные коды</strong> участникам последовательно по кругу. Игрок № 1 угадывает № 2, а последний — № 1. Направление обхода выбираете сами.</p>
-      <div id="inviteList"></div>
-      <button class="tiny" id="copyAllInvites">Скопировать все коды</button>
-    </div>
-    <div class="secret-panel"><div class="secret-portrait" id="secretPortrait">?</div><div class="secret-copy"><div class="mini">Твой тайный персонаж</div><div class="secret-name" id="secretName">Скрыт от соперников</div><button class="tiny" id="toggleSecret" aria-pressed="false">Показать персонажа</button><div class="hide-on-screen">Не показывай эту карточку другим игрокам</div></div></div>
-  </div>
+    <div class="secret-panel"><div class="secret-portrait" id="secretPortrait">?</div><div class="secret-copy"><div class="mini">Твой персонаж</div><div class="secret-name" id="secretName">Скрыт от соперников</div><button class="tiny" id="toggleSecret" aria-pressed="false">Посмотреть</button><div class="hide-on-screen">Не показывай своего персонажа другим игрокам</div></div></div>
   <div class="target-panel"><div class="target-assignment" id="targetStatement" aria-live="polite">Ты угадываешь игрока № 2</div><label for="targetSelect" class="mini">Выбор соперника</label><select id="targetSelect" class="game-select"></select><p class="helper target-note" style="margin:8px 0 0" id="targetHint">По умолчанию выбран следующий игрок по кругу.</p></div>
-  <div class="board-top"><div><div class="mini" id="boardCaption">Персонаж игрока 2</div><h2>Игровое поле</h2></div><div class="count" id="countLabel" aria-live="polite">Осталось 36 из 36</div></div>
+  <div class="board-top"><div><h2>Угадай персонажа</h2></div><div class="count" id="countLabel" aria-live="polite">Осталось: 36</div></div>
   <div class="progress"><span id="progressFill"></span></div>
   <div class="board" id="board" aria-label="Карточки персонажей"></div>
-  <p class="hint">Нажми на неподходящего персонажа — карточка перевернётся обложкой вверх. Нажми снова, чтобы вернуть портрет. В этой партии у тебя одно игровое поле для одного соперника.</p>
+  <p class="hint">Нажимай на персонажей, которые не подходят под ответы соперника. Повторное нажатие вернёт карточку.</p>
   <div class="controls">
     <button class="secondary" id="undo" disabled>↶ Отменить</button>
-    <button class="secondary" id="question">+ Вопрос (<span id="questionCount">0</span>)</button>
-    <button class="primary full" id="guess">Назвать персонажа</button>
+    <button class="secondary" id="question">Задал вопрос +1 (<span id="questionCount">0</span>)</button>
+    <button class="primary full" id="guess">Проверить догадку</button>
   </div>
-  <div class="toolbar"><button class="ghost" type="button" id="resetBoard">Очистить поле</button><button class="ghost" type="button" id="newGame">Новая партия</button><button class="ghost" type="button" id="soundToggle">Звук: вкл</button></div><p class="action-status hidden" id="actionStatus" role="status" aria-live="polite"></p>
+  <details class="game-settings"><summary>Настройки игры</summary><div class="settings-content">
+    <button class="ghost" type="button" id="resetBoard">Сбросить отметки</button>
+    <button class="ghost" type="button" id="newGame">Завершить игру</button>
+    <button class="ghost" type="button" id="soundToggle">Звук: вкл</button>
+  </div></details><p class="action-status hidden" id="actionStatus" role="status" aria-live="polite"></p>
 </section>
-<details><summary>Как играть и что спрашивать?</summary><div class="details-content">
-<p>1. Организатор выбирает <strong>2–16 игроков</strong> и создаёт партию. Он раздаёт уникальные приглашения по кругу: игроку № 2 — сидящему рядом в выбранном направлении, игроку № 3 — следующему и так далее. Сам организатор — игрок № 1. Номера должны следовать по порядку вокруг стола.</p>
-<p>2. Игра сама назначает соперника: <strong>игрок № 1 угадывает № 2, № 2 — № 3, последний — № 1</strong>. На экране написано, кого ты угадываешь. Выпадающий список «Выбор соперника» оставлен на случай нестандартной рассадки. Если сменить соперника после начала угадывания, игра предложит сбросить отметки и вопросы — одновременно вести несколько полей нельзя.</p>
-<p>3. По очереди задавайте <strong>своему назначенному сопернику</strong> вопросы, на которые можно ответить «да» или «нет» («Он носит очки?», «Это преподаватель?»). После ответа переворачивай неподходящие карточки. Повторное нажатие возвращает портрет.</p>
-<p>4. Когда уверен, нажми «Назвать персонажа» и произнеси догадку вслух. Если твой соперник подтвердит ответ, ты выиграл. Остальные могут продолжить, чтобы определить следующие места.</p>
-<p><strong>Важно:</strong> игра работает без сервера. Телефоны не передают друг другу ходы; участники сами соблюдают очередь. У каждого должен быть свой персональный код. Твой тайный персонаж не отображается на твоём поле, но есть у остальных игроков.</p>
+<details><summary>Правила игры</summary><div class="details-content">
+<p>1. Один участник создаёт игру для 2–16 человек и раздаёт каждому персональный код.</p>
+<p>2. У каждого игрока появляется свой тайный персонаж. Никому его не показывай.</p>
+<p>3. Каждый угадывает персонажа следующего участника по кругу. При необходимости соперника можно выбрать вручную.</p>
+<p>4. По очереди задавайте вопросы, на которые можно ответить «да» или «нет». Например: «Это преподаватель Хогвартса?» или «У персонажа есть очки?».</p>
+<p>5. Переворачивайте карточки неподходящих персонажей.</p>
+<p>6. Когда определитесь с ответом, нажмите «Проверить догадку» и назовите персонажа сопернику.</p>
+<p>7. Побеждает первый игрок, правильно угадавший персонажа. Остальные могут продолжить игру.</p>
 </div></details>
-<details class="media-sources"><summary>Источники портретов</summary><div class="details-content">В игре использованы изображения персонажей из восьми оригинальных фильмов (2001–2011). 24 карточки получены из исходного видео, ещё 13 — из открытых источников. Все 37 резервных изображений встроены в HTML и доступны без интернета. Новые фотографии, которые удалось скачать, встроены непосредственно в HTML. Портреты кадрированы крупным планом для небольших экранов. Ссылки на сайты-источники открываются при наличии подключения. Ссылки на источники: <a href="https://es.harrypotter.wikia.com/wiki/Sirius_Black" target="_blank" rel="noopener noreferrer">Сириус Блэк</a>, <a href="https://eiga.com/news/20251126/23/" target="_blank" rel="noopener noreferrer">Плакса Миртл</a>, <a href="https://harrypotter.fandom.com/wiki/Peter_Pettigrew" target="_blank" rel="noopener noreferrer">Питер Петтигрю</a>, <a href="https://harrypotter.fandom.com/wiki/Horace_Slughorn" target="_blank" rel="noopener noreferrer">Гораций Слизнорт</a>, <a href="https://www.harrypotter.com/features/unsung-heroes-filius-flitwick" target="_blank" rel="noopener noreferrer">Филиус Флитвик</a>, <a href="https://www.warnerbros.co.jp/harrypotter/character/argus-filch/" target="_blank" rel="noopener noreferrer">Аргус Филч</a>, <a href="https://www.harrypotter.com/fact-file/characters-and-pets/molly-weasley" target="_blank" rel="noopener noreferrer">Молли Уизли</a>, <a href="https://harrypotterdiagon.blogspot.com/2018/02/arthur-weasley.html" target="_blank" rel="noopener noreferrer">Артур Уизли</a>, <a href="https://www.pinterest.com/pin/487092515948866768/" target="_blank" rel="noopener noreferrer">Сивилла Трелони</a>, <a href="https://wallpapercat.com/nymphadora-tonks-wallpapers" target="_blank" rel="noopener noreferrer">Нимфадора Тонкс</a>, <a href="https://www.imdb.com/title/tt0330373/characters/nm0993242/" target="_blank" rel="noopener noreferrer">Флер Делакур</a>, <a href="https://www.imdb.com/title/tt0241527/characters/nm0000457/" target="_blank" rel="noopener noreferrer">Гаррик Олливандер</a>, <a href="https://startefacts.com/news/harry-potter-finale-almost-had-a-dudley-redemption-arc-that-would-melt-your-heart_a134" target="_blank" rel="noopener noreferrer">Дадли Дурсль</a>.</div></details>
-<div class="foot">По мотивам механики «Угадай кто?». 24 исходные карточки основаны на приложенном видео; тринадцать дополнительных портретов — кадры и промофотографии актеров из оригинальных фильмов, найденные в открытых источниках. Версия <span id="appVersion">2.9</span>: игра по кругу с одним соперником, ручная корректировка выбора, сохранены приглашения из буквы и пяти цифр и случайная раскладка.</div>
+<details class="media-sources"><summary>Информация</summary><div class="details-content">Игра работает без сервера и регистрации; после загрузки интернет не требуется. Все 37 портретов встроены в файл. Изображения персонажей взяты из восьми оригинальных фильмов (2001–2011): 24 кадра из исходного видео и 13 — из открытых источников. Ссылки: <a href="https://es.harrypotter.wikia.com/wiki/Sirius_Black" target="_blank" rel="noopener noreferrer">Сириус Блэк</a>, <a href="https://eiga.com/news/20251126/23/" target="_blank" rel="noopener noreferrer">Плакса Миртл</a>, <a href="https://harrypotter.fandom.com/wiki/Peter_Pettigrew" target="_blank" rel="noopener noreferrer">Питер Петтигрю</a>, <a href="https://harrypotter.fandom.com/wiki/Horace_Slughorn" target="_blank" rel="noopener noreferrer">Гораций Слизнорт</a>, <a href="https://www.harrypotter.com/features/unsung-heroes-filius-flitwick" target="_blank" rel="noopener noreferrer">Филиус Флитвик</a>, <a href="https://www.warnerbros.co.jp/harrypotter/character/argus-filch/" target="_blank" rel="noopener noreferrer">Аргус Филч</a>, <a href="https://www.harrypotter.com/fact-file/characters-and-pets/molly-weasley" target="_blank" rel="noopener noreferrer">Молли Уизли</a>, <a href="https://harrypotterdiagon.blogspot.com/2018/02/arthur-weasley.html" target="_blank" rel="noopener noreferrer">Артур Уизли</a>, <a href="https://www.pinterest.com/pin/487092515948866768/" target="_blank" rel="noopener noreferrer">Сивилла Трелони</a>, <a href="https://wallpapercat.com/nymphadora-tonks-wallpapers" target="_blank" rel="noopener noreferrer">Нимфадора Тонкс</a>, <a href="https://www.imdb.com/title/tt0330373/characters/nm0993242/" target="_blank" rel="noopener noreferrer">Флер Делакур</a>, <a href="https://www.imdb.com/title/tt0241527/characters/nm0000457/" target="_blank" rel="noopener noreferrer">Гаррик Олливандер</a>, <a href="https://startefacts.com/news/harry-potter-finale-almost-had-a-dudley-redemption-arc-that-would-melt-your-heart_a134" target="_blank" rel="noopener noreferrer">Дадли Дурсль</a>.</div></details>
+<div class="foot">По мотивам механики «Угадай кто?». Версия <span id="appVersion">3.0</span>.</div>
 </main>
 <div class="modal-backdrop hidden" id="modalWrap" role="presentation"><section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalHeading"><h2 id="modalHeading">Назвать персонажа</h2><p class="helper" id="modalInfo">Выбери персонажа, которого хочешь назвать сопернику.</p><div id="modalBody"></div><div class="modal-actions" id="modalActions"></div></section></div>
 <script src="characters.js"></script>
 <script>
 'use strict';
-const VERSION='2.9';
+const VERSION='3.0';
 const Sound={on:(()=>{try{return localStorage.getItem('hp-sound')!=='0'}catch(e){return true}})(),ctx:null,
   ensure(){if(!this.ctx){try{this.ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(this.ctx.state==='suspended'){this.ctx.resume().catch(()=>{})}return this.ctx},
   tone(freq,delay,dur,vol){const c=this.ensure();if(!c)return;try{const t=c.currentTime+(delay||0),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+0.05)}catch(e){}},
@@ -616,18 +645,18 @@ function restore(){
     enterGame(false);
   }catch(e){}
 }
+function showScreen(id){document.querySelectorAll('main > section').forEach(s=>s.classList.add('hidden'));const el=$(id);if(el)el.classList.remove('hidden');window.scrollTo(0,0);}
+function enterLobby(){showScreen('lobby');renderInvites();}
 function startGame(room,role){
   state={room,role,board:{out:[],questions:0},activeTarget:defaultTarget(role,roomCount(room))};
-  history=[];showSecret=false;save();enterGame(true);
+  history=[];showSecret=false;save();if(role===1){enterLobby();}else{enterGame(true);}
 }
-function enterGame(scroll){$('start').classList.add('hidden');$('game').classList.remove('hidden');const count=playerCount();$('roleLabel').textContent='Игрок '+state.role+' из '+count;$('shareHint').textContent=state.role===1?'Ты организатор. Раздай коды последовательно по кругу в выбранную сторону. Каждый угадывает следующего игрока, последний — первого.':'Партия на '+count+' человек. По умолчанию ты угадываешь следующего игрока по номеру.';
-$('toggleInvites').classList.toggle('hidden',state.role!==1);$('invitePanel').classList.add('hidden');$('toggleInvites').setAttribute('aria-expanded','false');
-if(state.role===1)renderInvites();
-const sel=$('targetSelect');sel.innerHTML='';for(let i=1;i<=count;i++){if(i===state.role)continue;const option=document.createElement('option');option.value=String(i);option.textContent='Игрок '+i;sel.appendChild(option)}render();if(scroll)window.scrollTo({top:0,behavior:'smooth'})}
+function enterGame(scroll){showScreen('game');const count=playerCount();$('roleLabel').textContent='Игрок\u00A0№\u00A0'+state.role;
+const sel=$('targetSelect');sel.innerHTML='';for(let i=1;i<=count;i++){if(i===state.role)continue;const option=document.createElement('option');option.value=String(i);option.textContent='Игрок №\u00A0'+i;sel.appendChild(option)}render();if(scroll)window.scrollTo({top:0,behavior:'smooth'})}
 function renderInvites(){let html='';for(let i=2;i<=playerCount();i++){const code=codeFor(state.room,i);html+='<div class="invite-entry"><span>Игрок '+i+' · <strong class="code">'+code+'</strong></span><button class="tiny" data-invite="'+i+'">Копировать</button></div>'}$('inviteList').innerHTML=html}
 function render(){const actionStatus=$('actionStatus');actionStatus.textContent='';actionStatus.classList.add('hidden');const count=playerCount();if(!Number.isInteger(state.activeTarget)||state.activeTarget===state.role||state.activeTarget<1||state.activeTarget>count)state.activeTarget=defaultTarget(state.role,count);
-$('targetSelect').value=String(state.activeTarget);$('targetStatement').textContent='Ты угадываешь игрока № '+state.activeTarget;$('boardCaption').textContent='Персонаж игрока '+state.activeTarget;const recommended=defaultTarget(state.role,count);$('targetHint').textContent=(state.activeTarget===recommended?'Этот соперник назначен автоматически по кругу.':'Соперник выбран вручную вместо игрока № '+recommended+'.')+' Если сменить соперника после начала угадывания, поле начнётся заново.';
-const secret=characters[mySecretId()];$('secretPortrait').innerHTML=showSecret?'<img alt="Твой тайный персонаж" data-hp-id="'+secret.id+'" src="'+secret.img+'">':'?';$('secretName').textContent=showSecret?secret.name:'Скрыт от соперников';$('toggleSecret').textContent=showSecret?'Скрыть персонажа':'Показать персонажа';$('toggleSecret').setAttribute('aria-pressed',String(showSecret));const board=boardFor();const removed=new Set(board.out);const visible=visibleCharacters();
+$('targetSelect').value=String(state.activeTarget);$('targetStatement').textContent='Ты угадываешь игрока № '+state.activeTarget;const recommended=defaultTarget(state.role,count);$('targetHint').textContent='По умолчанию — следующий игрок по кругу.';
+const secret=characters[mySecretId()];$('secretPortrait').innerHTML=showSecret?'<img alt="Твой персонаж" data-hp-id="'+secret.id+'" src="'+secret.img+'">':'?';$('secretName').textContent=showSecret?secret.name:'Скрыт от соперников';$('toggleSecret').textContent=showSecret?'Скрыть':'Посмотреть';$('toggleSecret').setAttribute('aria-pressed',String(showSecret));const board=boardFor();const removed=new Set(board.out);const visible=visibleCharacters();
 const boardRoot=$('board');const viewKey=state.room+'|'+state.role+'|'+state.activeTarget;
 // Не пересоздаем DOM на каждом нажатии: иначе CSS-анимация переворота не воспроизведется.
 if(boardRoot.dataset.viewKey!==viewKey||boardRoot.children.length!==visible.length){
@@ -640,7 +669,7 @@ for(const el of boardRoot.children){
   el.setAttribute('aria-pressed',String(flipped));
   el.setAttribute('aria-label',characters[Number(el.dataset.id)].name+(flipped?', карточка закрыта, нажать для открытия':', карточка открыта, нажать для исключения'));
 }
-$('countLabel').textContent='Осталось '+(visible.length-removed.size)+' из '+visible.length;$('progressFill').style.width=(removed.size/visible.length*100)+'%';$('questionCount').textContent=board.questions;$('undo').disabled=history.length===0}
+$('countLabel').textContent='Осталось: '+(visible.length-removed.size);$('progressFill').style.width=(removed.size/visible.length*100)+'%';$('questionCount').textContent=board.questions;$('undo').disabled=history.length===0}
 function checkpoint(){const b=boardFor();history.push({out:b.out.slice(),questions:b.questions});if(history.length>80)history.shift()}
 /* Карточка переворачивается на отдельном анимационном слое с привязкой к документу.
    При прокрутке слой движется вместе со страницей. */
@@ -712,9 +741,9 @@ function updateOut(id){
 }
 function closeModal(){$('modalWrap').classList.add('hidden');$('modalBody').innerHTML='';$('modalActions').innerHTML='';selectedGuess=null;guessTarget=null}
 function modalButtons(buttons){$('modalActions').innerHTML='';buttons.forEach(b=>{const el=document.createElement('button');el.className=b.primary?'primary':'secondary';el.textContent=b.label;el.addEventListener('click',b.onClick);$('modalActions').appendChild(el)})}
-function showGuess(){selectedGuess=null;guessTarget=state.activeTarget;const remaining=visibleCharacters().filter(c=>!boardFor().out.includes(c.id));$('modalHeading').textContent='Твоя догадка — игрок '+guessTarget;$('modalInfo').textContent='Кого назовешь игроку '+guessTarget+'? Выбирай среди оставшихся карточек.';const wrap=$('modalBody');if(remaining.length===0){wrap.innerHTML='<p class="helper">Ты исключил всех персонажей на этом поле. Верни хотя бы одного.</p>';modalButtons([{label:'Закрыть',onClick:closeModal}])}else{wrap.innerHTML='<div class="choice-grid">'+remaining.map(c=>'<button class="choice" data-choice="'+c.id+'"><img alt="'+c.name+'" src="'+c.img+'"><span>'+c.name+'</span></button>').join('')+'</div>';modalButtons([{label:'Отмена',onClick:closeModal},{label:'Назвать',primary:true,onClick:confirmGuess}])}$('modalWrap').classList.remove('hidden')}
-function confirmGuess(){if(selectedGuess===null){$('modalInfo').textContent='Сначала выбери одного персонажа.';return}const c=characters[selectedGuess];$('modalHeading').textContent='Твоя версия для игрока '+guessTarget;$('modalInfo').textContent='Назови это имя игроку '+guessTarget+'. Он должен подтвердить, угадал ли ты.';$('modalBody').innerHTML='<p class="guess-name">'+c.name+'</p>';modalButtons([{label:'Вернуться',onClick:showGuess},{label:'Игрок подтвердил — победа',primary:true,onClick:showWin}])}
-function showWin(){Sound.playWin();$('modalHeading').textContent='Ты угадал!';$('modalInfo').textContent='Игрок '+guessTarget+' подтвердил твою версию. Ты победил в этом раунде.';$('modalBody').innerHTML='<p class="guess-name win">Победа!</p>';modalButtons([{label:'Закрыть',onClick:closeModal},{label:'Новая партия',primary:true,onClick:()=>{closeModal();newGame(true)}}])}
+function showGuess(){selectedGuess=null;guessTarget=state.activeTarget;const remaining=visibleCharacters().filter(c=>!boardFor().out.includes(c.id));$('modalHeading').textContent='Проверить догадку';$('modalInfo').textContent='Кого ты хочешь назвать игроку №\u00A0'+guessTarget+'? Выбери среди оставшихся карточек.';const wrap=$('modalBody');if(remaining.length===0){wrap.innerHTML='<p class="helper">Ты исключил всех персонажей на\u00A0этом поле. Верни хотя\u00A0бы одного.</p>';modalButtons([{label:'Закрыть',onClick:closeModal}])}else{wrap.innerHTML='<div class="choice-grid">'+remaining.map(c=>'<button class="choice" data-choice="'+c.id+'"><img alt="'+c.name+'" src="'+c.img+'"><span>'+c.name+'</span></button>').join('')+'</div>';modalButtons([{label:'Отмена',onClick:closeModal},{label:'Назвать',primary:true,onClick:confirmGuess}])}$('modalWrap').classList.remove('hidden')}
+function confirmGuess(){if(selectedGuess===null){$('modalInfo').textContent='Сначала выбери одного персонажа.';return}const c=characters[selectedGuess];$('modalHeading').textContent='Твоя догадка';$('modalInfo').textContent='Думаешь, у игрока №\u00A0'+guessTarget+' этот персонаж? Назови его вслух.';$('modalBody').innerHTML='<div class="guess-confirm"><img src="'+c.img+'" alt="'+c.name+'"><div class="guess-name">'+c.name+'</div></div>';modalButtons([{label:'Не угадал',onClick:closeModal},{label:'Угадал',primary:true,onClick:showWin}])}
+function showWin(){Sound.playWin();$('modalHeading').textContent='Ты угадал персонажа!';$('modalInfo').textContent='Игрок №\u00A0'+guessTarget+' подтвердил догадку. Можно завершить игру или вернуться к\u00A0полю.';$('modalBody').innerHTML='<p class="guess-name win">Победа!</p>';modalButtons([{label:'Вернуться к игре',onClick:closeModal},{label:'Завершить игру',primary:true,onClick:()=>{closeModal();newGame(true)}}])}
 function askConfirmation({heading,message,approve,action}){
   // Custom in-page confirmation works in file://, iframe previews and mobile browsers.
   finishCardFlip();
@@ -737,15 +766,15 @@ function clearActiveBoard(){
   checkpoint();
   state.board={out:[],questions:0};
   save();render();
-  showActionStatus('Поле для игрока '+target+' очищено. Все портреты открыты, счётчик вопросов сброшен.');
+  showActionStatus('Отметки сброшены. Все карточки открыты, счётчик вопросов обнулён.');
 }
 function newGame(force=false){
   if(!force){
     if(!state)return;
     askConfirmation({
-      heading:'Новая партия',
-      message:'Завершить текущую партию и вернуться к выбору игроков? Отметки, тайные персонажи и приглашения будут сброшены. Для новой партии нужно создать новые коды.',
-      approve:'Завершить и начать заново',
+      heading:'Завершить игру',
+      message:'Текущая партия будет удалена с этого устройства. Чтобы сыграть ещё раз, организатор создаст новую игру и раздаст новые коды.',
+      approve:'Завершить',
       action:()=>newGame(true)
     });
     return;
@@ -755,21 +784,20 @@ function newGame(force=false){
   try{localStorage.removeItem(STORE)}catch(e){}
   $('board').replaceChildren();delete $('board').dataset.viewKey;
   $('actionStatus').textContent='';$('actionStatus').classList.add('hidden');
-  $('game').classList.add('hidden');$('start').classList.remove('hidden');
-  $('joinBox').classList.remove('is-open');$('joinCode').value='';$('joinError').textContent='';
-  $('invitePanel').classList.add('hidden');
-  window.scrollTo({top:0,behavior:'smooth'});
+  showScreen('start');
+  $('joinCode').value='';$('joinError').textContent='';
 }
 async function copyText(value){let ok=false;try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(value);ok=true}}catch(e){}if(!ok){const input=document.createElement('textarea');input.value=value;input.style.position='fixed';input.style.opacity='0';document.body.appendChild(input);input.select();try{ok=document.execCommand('copy')}catch(e){}input.remove()}return ok}
 function copyFeedback(btn,ok){const original=btn.textContent;btn.textContent=ok?'Скопировано':'Не удалось скопировать';setTimeout(()=>{if(btn.isConnected)btn.textContent=original},1600)}
 $('create').addEventListener('click',()=>{const count=Number($('playerCount').value);if(!Number.isInteger(count)||count<2||count>MAX_PLAYERS)return;startGame(makeRoom(count),1)});
-$('showJoin').addEventListener('click',()=>{$('joinBox').classList.add('is-open');$('joinCode').focus()});
-$('cancelJoin').addEventListener('click',()=>{$('joinBox').classList.remove('is-open');$('joinError').textContent='' });
-function doJoin(){const parsed=parseCode($('joinCode').value);if(!parsed){$('joinError').textContent='Неверный код. Проверь первую латинскую букву и следующие 5 цифр.';return}startGame(parsed.room,parsed.role)}
+$('showJoin').addEventListener('click',()=>{showScreen('join');$('joinError').textContent='';setTimeout(()=>$('joinCode').focus(),50)});
+$('cancelJoin').addEventListener('click',()=>{showScreen('start')});
+function doJoin(){const parsed=parseCode($('joinCode').value);if(!parsed){$('joinError').textContent='Не удалось проверить код. Проверь букву и цифры.';return}startGame(parsed.room,parsed.role)}
 $('join').addEventListener('click',doJoin);$('joinCode').addEventListener('keydown',e=>{if(e.key==='Enter')doJoin()});$('joinCode').addEventListener('input',()=>{let value=$('joinCode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(value&&!/^[A-Z]/.test(value))value=value.replace(/^[^A-Z]+/,'');$('joinCode').value=value?value[0]+value.slice(1).replace(/\D/g,'').slice(0,5):'';$('joinError').textContent='' });
-$('toggleInvites').addEventListener('click',()=>{const panel=$('invitePanel');const expanded=panel.classList.toggle('hidden')===false;$('toggleInvites').setAttribute('aria-expanded',String(expanded));$('toggleInvites').textContent=expanded?'Скрыть коды приглашений':'Коды приглашений для других игроков'});
+
 $('inviteList').addEventListener('click',async e=>{const btn=e.target.closest('button[data-invite]');if(!btn)return;const role=Number(btn.dataset.invite);if(role<2||role>playerCount())return;const ok=await copyText(codeFor(state.room,role));copyFeedback(btn,ok)});
-$('copyAllInvites').addEventListener('click',async()=>{const lines=['Угадай кто? — Гарри Поттер','Участников: '+playerCount(),'Раздайте коды по кругу (в выбранную сторону): каждый угадывает следующего по номеру, последний — первого.','Каждому игроку нужен свой код:'];for(let i=2;i<=playerCount();i++)lines.push('Игрок '+i+': '+codeFor(state.room,i));lines.push('Коды не должны повторяться. Все должны использовать эту версию игры с кодами из буквы и пяти цифр и 37 персонажами.');copyFeedback($('copyAllInvites'),await copyText(lines.join('\n')))});
+$('copyAllInvites').addEventListener('click',async()=>{const lines=['Гарри Поттер. Угадай кто?','Участников: '+playerCount(),'Раздайте коды по кругу (в выбранную сторону): каждый угадывает следующего по номеру, последний — первого.','Каждому игроку нужен свой код:'];for(let i=2;i<=playerCount();i++)lines.push('Игрок '+i+': '+codeFor(state.room,i));lines.push('Коды не должны повторяться. Все должны использовать эту версию игры с кодами из буквы и пяти цифр и 37 персонажами.');copyFeedback($('copyAllInvites'),await copyText(lines.join('\n')))});
+$('toGame').addEventListener('click',()=>{enterGame(true)});
 $('toggleSecret').addEventListener('click',()=>{showSecret=!showSecret;render()});
 function assignTarget(target){
   if(!state||target===state.activeTarget)return;
@@ -795,8 +823,8 @@ $('targetSelect').addEventListener('change',()=>{
   if(board.out.length>0||board.questions>0){
     askConfirmation({
       heading:'Сменить соперника?',
-      message:'Сейчас ты угадываешь игрока № '+state.activeTarget+'. После смены на игрока № '+target+' все перевёрнутые карточки и счётчик вопросов будут сброшены. В этой партии ведётся только одно поле.',
-      approve:'Сменить и очистить',
+      message:'Сейчас ты угадываешь игрока №\u00A0'+state.activeTarget+'. Если сменить соперника на\u00A0игрока №\u00A0'+target+', отметки и\u00A0счётчик вопросов будут сброшены.',
+      approve:'Сменить соперника',
       action:()=>assignTarget(target)
     });
   }else assignTarget(target);
@@ -810,11 +838,11 @@ $('resetBoard').addEventListener('click',()=>{
   const b=boardFor(target);
   const hasProgress=b.out.length>0||b.questions>0;
   askConfirmation({
-    heading:'Очистить поле игрока '+target+'?',
+    heading:'Сбросить отметки?',
     message:hasProgress
-      ?'Все перевёрнутые карточки откроются, счётчик вопросов обнулится. Соперник № '+target+' не изменится.'
-      :'Это поле уже чистое. Соперник № '+target+' не изменится.',
-    approve:'Очистить поле',
+      ?'Все перевёрнутые карточки откроются, счётчик вопросов обнулится. Соперник не изменится.'
+      :'Отметок пока нет. Соперник не изменится.',
+    approve:'Сбросить отметки',
     action:clearActiveBoard
   });
 });
