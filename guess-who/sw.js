@@ -1,4 +1,4 @@
-const CACHE='hp-guess-who-v5.8';
+const CACHE='hp-guess-who-v5.9';
 const ASSETS=['./','./harry-potter-guess-who.html','./characters.js','./manifest.json','./icon-192.png','./icon-512.png','./flip.mp3','./win.mp3'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
