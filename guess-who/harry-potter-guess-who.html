@@ -419,6 +419,7 @@ summary{color:#d7d6cf}.details-content{color:#bbc3c6}.foot{color:#8999a2}
 </style>
 <base target="_blank">
 <base target="_blank">
+<base target="_blank">
 </head>
 <body>
 <main class="shell">
@@ -702,8 +703,9 @@ function startGame(room,role){
 function enterGame(scroll){showScreen('game');const count=playerCount();$('roleLabel').textContent='Игрок\u00A0№\u00A0'+state.role;
 const sel=$('targetSelect');sel.innerHTML='';for(let i=1;i<=count;i++){if(i===state.role)continue;const option=document.createElement('option');option.value=String(i);option.textContent='Игрок №\u00A0'+i;sel.appendChild(option)}render();if(scroll)window.scrollTo({top:0,behavior:'smooth'})}
 function renderInvites(){let html='';for(let i=2;i<=playerCount();i++){const code=codeFor(state.room,i);html+='<div class="invite-entry"><span>Игрок '+i+' · <strong class="code">'+code+'</strong></span><button class="tiny" data-invite="'+i+'">Копировать</button></div>'}$('inviteList').innerHTML=html}
-/* Мягкий перенос: в словах длиннее 11 букв ставим &shy; после 9-й — переносится только 'Распределяющая', остальные имена не трогаем. */
-function shy(n){return n.replace(/(\p{L}{9})(?=\p{L}{3})/gu,'$1&shy;')}
+/* Мягкий перенос: только для 'Распределяющая шляпа', точки по правилам русского языка. */
+const SHY_NAMES={'Распределяющая шляпа':'Рас&shy;пре&shy;де&shy;ля&shy;ющая шляпа'};
+function shy(n){return SHY_NAMES[n]||n}
 function render(){const actionStatus=$('actionStatus');actionStatus.textContent='';actionStatus.classList.add('hidden');const count=playerCount();if(!Number.isInteger(state.activeTarget)||state.activeTarget===state.role||state.activeTarget<1||state.activeTarget>count)state.activeTarget=defaultTarget(state.role,count);
 $('targetSelect').value=String(state.activeTarget);$('targetStatement').textContent='Ты угадываешь игрока № '+state.activeTarget;const recommended=defaultTarget(state.role,count);$('targetHint').textContent='По умолчанию — следующий игрок по кругу.';
 const secret=characters[mySecretId()];$('secretPortrait').innerHTML=showSecret?'<img alt="Твой персонаж" data-hp-id="'+secret.id+'" src="'+secret.img+'">':'?';$('secretName').textContent=showSecret?secret.name:'Скрыт от соперников';$('toggleSecret').textContent=showSecret?'Скрыть':'Посмотреть';$('toggleSecret').setAttribute('aria-pressed',String(showSecret));const board=boardFor();const removed=new Set(board.out);const visible=visibleCharacters();
